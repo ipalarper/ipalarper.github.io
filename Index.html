@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My App Vault</title>
+
+<style>
+:root {
+  --bg: #090b10;
+  --panel: #11151e;
+  --card: #151b27;
+  --text: #f5f7ff;
+  --muted: #929bad;
+  --accent: #8b75ff;
+  --border: #252c3b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--accent); }
+
+button, input { font: inherit; }
+
+button {
+  cursor: pointer;
+  border: 0;
+}
+
+.theme-btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 10px 15px;
+  border-radius: 12px;
+}
+
+.hero {
+  padding: 85px 7% 55px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: 750;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 7vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+  margin: 18px 0;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 570px;
+  line-height: 1.8;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 15px 7% 80px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0 30px;
+}
+
+#search {
+  flex: 1;
+  min-width: 200px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 13px 16px;
+  border-radius: 12px;
+  outline: none;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 11px 15px;
+  border-radius: 10px;
+}
+
+.filter.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.section-title h2 { font-size: 23px; }
+
+#count { color: var(--muted); font-size: 13px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  overflow: hidden;
+  transition: transform .2s, border-color .2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+.preview {
+  height: 155px;
+  background: linear-gradient(135deg, #25204b, #171c30);
+  display: grid;
+  place-items: center;
+  font-size: 54px;
+  overflow: hidden;
+}
+
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-content { padding: 19px; }
+
+.card h3 { margin: 0 0 9px; }
+
+.description {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  min-height: 43px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 15px 0;
+}
+
+.tag {
+  background: #27243e;
+  color: #c2b8ff;
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 11px;
+}
+
+.download {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: var(--accent);
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 750;
+  font-size: 13px;
+}
+
+.download:hover { opacity: .85; }
+
+.empty {
+  display: none;
+  color: var(--muted);
+  padding: 45px;
+  text-align: center;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+body.light {
+  --bg: #f4f5fa;
+  --panel: #ffffff;
+  --card: #ffffff;
+  --text: #171927;
+  --muted: #626b7c;
+  --border: #dfe2ed;
+}
+
+@media(max-width: 600px) {
+  .hero { padding-top: 55px; }
+  .hero h1 { letter-spacing: -2px; }
+  .toolbar { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">APP<span>VAULT.</span></div>
+  <button class="theme-btn" id="theme">☀️ Light mode</button>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">MY DIGITAL COLLECTION</div>
+  <h1>Apps, games<br>and creations.</h1>
+  <p>
+    Welcome to my project vault. Explore my applications,
+    discover my latest projects and download available builds.
+  </p>
+</section>
+
+<main>
+  <div class="section-title">
+    <h2>Explore projects</h2>
+    <span id="count"></span>
+  </div>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search projects..." aria-label="Search projects">
+
+    <div class="filters">
+      <button class="filter active" data-filter="All">All</button>
+      <button class="filter" data-filter="iOS">iOS</button>
+      <button class="filter" data-filter="Android">Android</button>
+      <button class="filter" data-filter="VR">VR</button>
+      <button class="filter" data-filter="Other">Other</button>
+    </div>
+  </div>
+
+  <div class="grid" id="projects"></div>
+  <div class="empty" id="empty">No projects found.</div>
+</main>
+
+<footer>
+  © 2026 My App Vault · Built with creativity.
+</footer>
+
+<script>
+// =====================================
+// CUSTOMIZE YOUR PORTFOLIO HERE
+// =====================================
+
+const settings = {
+  name: "APPVAULT.",
+  accent: "#8b75ff",
+  description: "My apps, games and creations."
+};
+
+// Add your projects here
+
+const projects = [
+  {
+    name: "My First iOS App",
+    description: "An application made for iPhone and iPad.",
+    platform: "iOS",
+    version: "1.0",
+    icon: "📱",
+    image: "",
+    file: "downloads/my-app.ipa",
+    type: "IPA"
+  },
+  {
+    name: "My Android App",
+    description: "An Android application available to download.",
+    platform: "Android",
+    version: "1.0",
+    icon: "🤖",
+    image: "",
+    file: "downloads/my-app.apk",
+    type: "APK"
+  },
+  {
+    name: "My VR Project",
+    description: "A virtual reality experience.",
+    platform: "VR",
+    version: "1.0",
+    icon: "🥽",
+    image: "",
+    file: "downloads/my-vr-game.apk",
+    type: "APK"
+  }
+];
+
+// =====================================
+// WEBSITE FUNCTIONALITY
+// =====================================
+
+document.documentElement.style.setProperty(
+  "--accent", settings.accent
+);
+
+document.title = settings.name + " | Projects";
+
+let activeFilter = "All";
+
+const container = document.getElementById("projects");
+const search = document.getElementById("search");
+
+function render() {
+  const query = search.value.toLowerCase();
+
+  const filtered = projects.filter(project => {
+    const matchesPlatform =
+      activeFilter === "All" ||
+      (activeFilter === "Other"
+        ? !["iOS", "Android", "VR"].includes(project.platform)
+        : project.platform === activeFilter);
+
+    const matchesSearch =
+      project.name.toLowerCase().includes(query) ||
+      project.description.toLowerCase().includes(query);
+
+    return matchesPlatform && matchesSearch;
+  });
+
+  document.getElementById("count").textContent =
+    filtered.length + " projects";
+
+  document.getElementById("empty").style.display =
+    filtered.length ? "none" : "block";
+
+  container.innerHTML = filtered.map(project => {
+    const preview = project.image
+      ? `<img src="${escapeHTML(project.image)}" alt="${escapeHTML(project.name)}">`
+      : project.icon;
+
+    return `
+      <article class="card">
+        <div class="preview">${preview}</div>
+        <div class="card-content">
+          <h3>${escapeHTML(project.name)}</h3>
+          <div class="description">
+            ${escapeHTML(project.description)}
+          </div>
+          <div class="tags">
+            <span class="tag">${escapeHTML(project.platform)}</span>
+            <span class="tag">${escapeHTML(project.type)}</span>
+            <span class="tag">v${escapeHTML(project.version)}</span>
+          </div>
+          <a class="download"
+             href="${escapeHTML(project.file)}"
+             download>
+             Download ${escapeHTML(project.type)} ↓
+          </a>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelector(".filter.active")
+      .classList.remove("active");
+
+    button.classList.add("active");
+    activeFilter = button.dataset.filter;
+    render();
+  });
+});
+
+search.addEventListener("input", render);
+
+document.getElementById("theme").addEventListener("click", () => {
+  document.body.classList.toggle("light");
+
+  document.getElementById("theme").textContent =
+    document.body.classList.contains("light")
+      ? "🌙 Dark mode"
+      : "☀️ Light mode";
+});
+
+render();
+</script>
+
+</body>
+</html>

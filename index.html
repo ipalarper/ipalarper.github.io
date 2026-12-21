@@ -267,7 +267,8 @@ body.light {
   </div>
 
   <div class="toolbar">
-    <input id="search" type="search" placeholder="Search projects..." aria-label="Search projects">
+    <input id="search" type="search"
+      placeholder="Search projects..." aria-label="Search projects">
 
     <div class="filters">
       <button class="filter active" data-filter="All">All</button>
@@ -287,9 +288,8 @@ body.light {
 </footer>
 
 <script>
-// =====================================
-// CUSTOMIZE YOUR PORTFOLIO HERE
-// =====================================
+
+// CUSTOMIZE YOUR PORTFOLIO
 
 const settings = {
   name: "APPVAULT.",
@@ -297,7 +297,7 @@ const settings = {
   description: "My apps, games and creations."
 };
 
-// Add your projects here
+// ADD YOUR PROJECTS HERE
 
 const projects = [
   {
@@ -319,22 +319,21 @@ const projects = [
     image: "",
     file: "downloads/my-app.apk",
     type: "APK"
-  },
-  {
-    name: "My VR Project",
-    description: "A virtual reality experience.",
-    platform: "VR",
-    version: "1.0",
-    icon: "🥽",
-    image: "",
-    file: "downloads/my-vr-game.apk",
-    type: "APK"
   }
 ];
 
-// =====================================
-// WEBSITE FUNCTIONALITY
-// =====================================
+// VR NOW OPENS A SEPARATE PAGE
+
+const vrProject = {
+  name: "VR Projects",
+  description: "Explore my collection of virtual reality applications and tools.",
+  platform: "VR",
+  version: "Collection",
+  icon: "🥽",
+  image: "",
+  file: "vr.html",
+  type: "Explore"
+};
 
 document.documentElement.style.setProperty(
   "--accent", settings.accent
@@ -342,15 +341,27 @@ document.documentElement.style.setProperty(
 
 document.title = settings.name + " | Projects";
 
+const allProjects = [...projects, vrProject];
+
 let activeFilter = "All";
 
 const container = document.getElementById("projects");
 const search = document.getElementById("search");
 
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
 function render() {
   const query = search.value.toLowerCase();
 
-  const filtered = projects.filter(project => {
+  const filtered = allProjects.filter(project => {
     const matchesPlatform =
       activeFilter === "All" ||
       (activeFilter === "Other"
@@ -375,6 +386,8 @@ function render() {
       ? `<img src="${escapeHTML(project.image)}" alt="${escapeHTML(project.name)}">`
       : project.icon;
 
+    const isVR = project.platform === "VR";
+
     return `
       <article class="card">
         <div class="preview">${preview}</div>
@@ -386,27 +399,17 @@ function render() {
           <div class="tags">
             <span class="tag">${escapeHTML(project.platform)}</span>
             <span class="tag">${escapeHTML(project.type)}</span>
-            <span class="tag">v${escapeHTML(project.version)}</span>
+            <span class="tag">${escapeHTML(project.version)}</span>
           </div>
           <a class="download"
              href="${escapeHTML(project.file)}"
-             download>
-             Download ${escapeHTML(project.type)} ↓
+             ${isVR ? "" : "download"}>
+             ${isVR ? "Explore VR Projects →" : "Download " + escapeHTML(project.type) + " ↓"}
           </a>
         </div>
       </article>
     `;
   }).join("");
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
 }
 
 document.querySelectorAll(".filter").forEach(button => {
@@ -432,7 +435,7 @@ document.getElementById("theme").addEventListener("click", () => {
 });
 
 render();
-</script>
 
+</script>
 </body>
 </html>
